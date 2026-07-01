@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Angeloz — Informatique · OSINT · Pentest</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=UnifrakturMaguntia&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --void:#0b0a0f;
+    --stone:#151219;
+    --stone-2:#1d1922;
+    --bone:#e7e0d2;
+    --bone-dim:#a89f92;
+    --blood:#7c1f2b;
+    --blood-bright:#a8303f;
+    --emerald:#4fd695;
+    --mist:#4a3a63;
+    --line:#332c3d;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--void);
+    color:var(--bone);
+    font-family:'Cormorant Garamond', serif;
+    font-size:19px;
+    line-height:1.7;
+    overflow-x:hidden;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 50% -10%, rgba(124,31,43,0.15), transparent),
+      radial-gradient(ellipse 60% 40% at 90% 100%, rgba(74,58,99,0.12), transparent);
+  }
+
+  ::selection{background:var(--blood); color:var(--bone);}
+
+  a{color:var(--emerald); text-decoration:none;}
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed; top:0; left:0; right:0; z-index:50;
+    display:flex; justify-content:center; gap:2.2rem;
+    padding:1.1rem 1rem;
+    background:linear-gradient(180deg, rgba(11,10,15,0.92), rgba(11,10,15,0));
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+  }
+  nav a{color:var(--bone-dim); transition:color .3s;}
+  nav a:hover{color:var(--emerald);}
+
+  /* ---------- ORNAMENT DIVIDER ---------- */
+  .ornament{
+    display:flex; align-items:center; justify-content:center; gap:0.8rem;
+    margin:0 auto; width:min(300px, 70%);
+    color:var(--blood-bright);
+  }
+  .ornament::before, .ornament::after{
+    content:''; flex:1; height:1px;
+    background:linear-gradient(90deg, transparent, var(--line));
+  }
+  .ornament::after{background:linear-gradient(90deg, var(--line), transparent);}
+  .ornament span{font-size:0.9rem; opacity:0.8;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    min-height:100svh;
+    display:flex; flex-direction:column; align-items:center; justify-content:center;
+    text-align:center;
+    padding:6rem 1.5rem 3rem;
+    position:relative;
+  }
+
+  .arch-frame{
+    width:min(420px, 88vw);
+    filter:drop-shadow(0 0 40px rgba(124,31,43,0.25));
+  }
+  .arch-frame svg{width:100%; display:block;}
+  .arch-frame .arch-path{
+    fill:var(--stone);
+    stroke:var(--blood-bright);
+    stroke-width:1.5;
+  }
+
+  .hero-inner{
+    margin-top:-330px;
+    padding:3rem 2rem 2rem;
+    display:flex; flex-direction:column; align-items:center;
+    opacity:0; transform:translateY(16px);
+    animation:riseIn 1.4s ease forwards 0.3s;
+  }
+
+  @keyframes riseIn{ to{opacity:1; transform:translateY(0);} }
+
+  .hero h1{
+    font-family:'UnifrakturMaguntia', cursive;
+    font-size:clamp(2.6rem, 9vw, 4.2rem);
+    font-weight:400;
+    color:var(--bone);
+    text-shadow:0 0 30px rgba(124,31,43,0.5);
+    line-height:1;
+  }
+
+  .hero .subtitle{
+    margin-top:1.1rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.78rem;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--bone-dim);
+  }
+
+  .hero .subtitle .sep{color:var(--blood-bright); margin:0 0.5em;}
+
+  .scroll-cue{
+    margin-top:3rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.2em;
+    color:var(--bone-dim);
+    text-transform:uppercase;
+    opacity:0.6;
+    animation:bob 2.4s ease-in-out infinite;
+  }
+  @keyframes bob{ 0%,100%{transform:translateY(0);} 50%{transform:translateY(6px);} }
+
+  /* ---------- SECTIONS ---------- */
+  section{
+    max-width:760px;
+    margin:0 auto;
+    padding:6rem 1.6rem;
+  }
+
+  .reveal{ opacity:0; transform:translateY(24px); transition:opacity .9s ease, transform .9s ease; }
+  .reveal.visible{ opacity:1; transform:translateY(0); }
+
+  .eyebrow{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--blood-bright);
+    display:block;
+    margin-bottom:0.6rem;
+  }
+
+  h2{
+    font-family:'Cormorant Garamond', serif;
+    font-weight:600;
+    font-size:clamp(1.8rem, 4vw, 2.4rem);
+    color:var(--bone);
+    margin-bottom:1.4rem;
+    letter-spacing:0.01em;
+  }
+
+  section p{color:var(--bone-dim); font-size:1.15rem; max-width:56ch;}
+
+  /* ---------- PASSIONS ---------- */
+  .cards{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:1.4rem;
+    margin-top:2rem;
+  }
+  .card{
+    background:linear-gradient(180deg, var(--stone-2), var(--stone));
+    border:1px solid var(--line);
+    border-top:2px solid var(--blood);
+    padding:2rem 1.6rem;
+    position:relative;
+  }
+  .card::before{
+    content:'';
+    position:absolute; top:-2px; left:50%; transform:translateX(-50%);
+    width:8px; height:8px; background:var(--blood-bright);
+    border-radius:50%;
+    box-shadow:0 0 10px var(--blood-bright);
+  }
+  .card h3{
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    letter-spacing:0.1em;
+    text-transform:uppercase;
+    color:var(--bone);
+    margin-bottom:0.8rem;
+  }
+  .card p{font-size:1.02rem; color:var(--bone-dim);}
+
+  /* ---------- TERMINAL / COMPETENCES ---------- */
+  .terminal-body{
+    margin-top:2.2rem;
+    padding:1.8rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.86rem;
+    color:var(--emerald);
+  }
+  .terminal-plain{
+    background:#0c0e0d;
+    border:1px solid var(--mist);
+    border-radius:4px;
+  }
+  .terminal-body .line{ opacity:0; white-space:pre-wrap; }
+  .terminal-body .prompt{ color:var(--bone-dim); }
+  .terminal-body .status{ color:var(--bone-dim); }
+  .cursor{
+    display:inline-block; width:7px; height:14px; background:var(--emerald);
+    vertical-align:middle; margin-left:2px;
+    animation:blink 1s steps(1) infinite;
+  }
+  @keyframes blink{ 50%{opacity:0;} }
+
+  /* ---------- CONTACT ---------- */
+  .contact-links{
+    margin-top:1.6rem;
+    display:flex; flex-wrap:wrap; gap:0.8rem;
+  }
+  .contact-box{
+    display:inline-flex; align-items:center; gap:0.6rem;
+    border:1px solid var(--line);
+    padding:0.9rem 1.4rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.85rem;
+    color:var(--bone);
+    transition:border-color .3s, color .3s;
+  }
+  .contact-box:hover{ border-color:var(--blood-bright); color:var(--emerald); }
+
+  footer{
+    text-align:center;
+    padding:3rem 1.5rem 4rem;
+    font-family:'JetBrains Mono', monospace;
+    font-size:0.68rem;
+    letter-spacing:0.12em;
+    color:var(--bone-dim);
+    opacity:0.55;
+    text-transform:uppercase;
+  }
+
+  @media (max-width: 600px){
+    .cards{ grid-template-columns:1fr; }
+    .hero-inner{ margin-top:-300px; }
+    nav{ gap:1.1rem; font-size:0.62rem; }
+    section{ padding:4.5rem 1.3rem; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation:none !important; transition:none !important; }
+    .reveal{ opacity:1; transform:none; }
+    .hero-inner{ opacity:1; transform:none; }
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#apropos">À propos</a>
+  <a href="#passions">Passions</a>
+  <a href="#competences">Compétences</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- ---------- HERO ---------- -->
+<section class="hero">
+  <div class="arch-frame">
+    <svg viewBox="0 0 400 480" xmlns="http://www.w3.org/2000/svg">
+      <path class="arch-path" d="M30,470 L30,190 Q30,40 200,20 Q370,40 370,190 L370,470 Z"/>
+    </svg>
+  </div>
+  <div class="hero-inner">
+    <h1>Angeloz</h1>
+    <p class="subtitle">Informatique<span class="sep">✦</span>Jeux vidéo<span class="sep">✦</span>OSINT<span class="sep">✦</span>Pentest</p>
+  </div>
+  <p class="scroll-cue">descendre ↓</p>
+</section>
+
+<!-- ---------- A PROPOS ---------- -->
+<section id="apropos" class="reveal">
+  <span class="eyebrow">Chapitre I</span>
+  <h2>À propos</h2>
+  <p>Hey hey, je m'appelle Angeloz. Je suis une personne assez calme et toujours prête à aider et à écouter — et si tu veux apprendre la cybersécurité à quelqu'un, sache que je serai le premier à demander une formation XD Sinon, je touche à l'OSINT et au pentest.</p>
+</section>
+
+<div class="ornament"><span>⚜</span></div>
+
+<!-- ---------- PASSIONS ---------- -->
+<section id="passions" class="reveal">
+  <span class="eyebrow">Chapitre II</span>
+  <h2>Passions</h2>
+  <div class="cards">
+    <div class="card">
+      <h3>Informatique</h3>
+      <p>J'apprends la cybersécurité et le pentest car cela touche vraiment à ma curiosité ! ^^</p>
+    </div>
+    <div class="card">
+      <h3>Jeux vidéo</h3>
+      <p>J'ai commencé à jouer à 5 ans et ça a toujours été ma plus grande passion ❤️</p>
+    </div>
+  </div>
+</section>
+
+<div class="ornament"><span>⚜</span></div>
+
+<!-- ---------- COMPETENCES ---------- -->
+<section id="competences" class="reveal">
+  <span class="eyebrow">Chapitre III</span>
+  <h2>Compétences</h2>
+  <p>En apprentissage, à mon rythme, dans les marges du réseau.</p>
+
+  <div class="terminal-body terminal-plain" id="terminal">
+    <div class="line"><span class="prompt">$</span> whoami</div>
+    <div class="line">angeloz</div>
+    <div class="line">&nbsp;</div>
+    <div class="line"><span class="prompt">$</span> cat competences.txt</div>
+    <div class="line">&gt; OSINT ..................... <span class="status">en apprentissage</span></div>
+    <div class="line">&gt; Pentest .................... <span class="status">en apprentissage</span></div>
+    <div class="line">&gt; Informatique ............... passion de toujours</div>
+    <div class="line">&gt; Jeux vidéo .................. passions de toujours</div>
+    <div class="line"><span class="prompt">$</span> <span class="cursor"></span></div>
+  </div>
+</section>
+
+<div class="ornament"><span>⚜</span></div>
+
+<!-- ---------- CONTACT ---------- -->
+<section id="contact" class="reveal">
+  <span class="eyebrow">Chapitre IV</span>
+  <h2>Contact</h2>
+  <p>Si tu veux me parler, viens directe sur mes réseaux !</p>
+  <div class="contact-links">
+    <a class="contact-box" href="https://t.me/angeloz_3945" target="_blank" rel="noopener">✦ Telegram</a>
+    <a class="contact-box" href="https://www.tiktok.com/@limitless_angeloz" target="_blank" rel="noopener">✦ TikTok</a>
+  </div>
+</section>
+
+<footer>angeloz da goat</footer>
+
+<script>
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('visible'); });
+  }, { threshold: 0.15 });
+  reveals.forEach(el => io.observe(el));
+
+  // Terminal typing reveal, triggered once visible
+  const terminal = document.getElementById('terminal');
+  const lines = terminal.querySelectorAll('.line');
+  let started = false;
+
+  const termIO = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting && !started) {
+        started = true;
+        lines.forEach((line, i) => {
+          setTimeout(() => { line.style.opacity = 1; }, i * 260);
+        });
+      }
+    });
+  }, { threshold: 0.3 });
+  termIO.observe(terminal);
+</script>
+
+</body>
+</html>
